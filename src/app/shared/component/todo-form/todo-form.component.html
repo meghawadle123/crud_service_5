@@ -1,0 +1,26 @@
+<mat-card>
+    <form #todoForm=ngForm (ngSubmit)="onAddtodo()">
+        <div class="form-group">
+            <label for="todoItem">todoItem</label>
+            <input 
+            required
+            #todoItem="ngModel"
+            name="todoItem"
+            ngModel
+            type="text" class="form-control">
+
+            <strong *ngIf="todoItem.touched && todoItem.hasError('required')">
+                <p>this field is required</p>
+            </strong>
+        </div>
+
+        <button 
+        *ngIf="!IsinEditMode"
+        [disabled]="todoItem.invalid"
+        mat-raised-button color="primary">Add button</button>
+        <button 
+        *ngIf="IsinEditMode"
+        (click)="onUpdate()"
+        mat-raised-button color="primary" type="button">update button</button>
+    </form>
+</mat-card>
